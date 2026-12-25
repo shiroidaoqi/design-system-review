@@ -1,45 +1,48 @@
 # Design System & Visual Review
 
-一个可移植的 Agent Skill，让 AI 不只是生成一个能运行的界面，还能遵循项目的设计语言，并在实际渲染结果中查找和修复问题。
+给编程助手使用的界面设计与审查指南。它让助手先找出项目已有的设计规则，再检查用户能否完成任务。例如，手机结算页上的按钮看起来对齐了，长地址出现后还能点到吗？
 
-## 核心方法
-- 选择一个主设计体系；参考 Apple HIG、Material 3、Fluent 2、Carbon、Atlassian、Ant Design 中最适合项目的原则。不混搭六套视觉风格。
-- 创建项目自己的 DESIGN.md，复用实际代码中的语义 Design Tokens 和组件。
-- 验证真实界面：对比截图、交互状态、不同屏幕尺寸与无障碍；不会把编译通过误认为视觉验收成功。
-- 小游戏、移动端有独立指引，保留原创视觉与原有玩法。
-- 仅审查时不修改源代码；实施时改动限定在用户请求范围内。
+[快速安装](#快速安装) · [查看示例报告](design-system-review/references/example.md) · [设计规范模板](design-system-review/assets/DESIGN.template.md) · [授权与来源](NOTICE.md)
 
-## 安装
+## 快速安装
 
-复制仓库中的整个 `design-system-review/` 文件夹：
+1. 在 GitHub 的 **Code → Download ZIP** 下载并解压，或运行 `git clone https://github.com/shiroidaoqi/design-system-review.git`。
+2. 找到直接包含 `SKILL.md` 的内层 `design-system-review` 文件夹。把整个文件夹复制到目标项目下对应的目录。目录不存在时先创建，已有同名版本时先备份。
+3. 重新打开项目，在新对话中尝试下方指令。
 
-| 客户端 | 项目级目录 | 全局目录 |
-|---|---|---|
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| Google Antigravity | `.agents/skills/` | `~/.agents/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| 编程助手与官方说明 | 安装后应能找到的文件 |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/design-system-review/SKILL.md` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/design-system-review/SKILL.md` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/design-system-review/SKILL.md` |
 
-重新打开项目，检查 Skill 是否可用；不同客户端版本可能需要刷新。也可以让 Agent 自行按官方说明安装此仓库中的 Skill 文件夹。
+找不到指南时，检查是否多套了一层同名文件夹，以及助手是否允许加载项目内的指南。更新时先比较本地修改，再替换整个子目录。卸载时只移除安装的子目录，项目已有的设计文档可以保留。
 
-### 使用示例
-- “使用 design-system-review，检查当前项目的界面，生成适用的 DESIGN.md，统一 tokens 并截图验收。保留业务逻辑。”
-- “使用 design-system-review，仅做视觉和交互审查，不修改代码。按严重程度列出有证据的发现。”
-- “使用 design-system-review，优化卡牌战斗 HUD，保持游戏原有玩法，验证实际手机视口。”
+## 第一次使用
 
-## 目录
+建议先在测试项目中试用。以下指令可直接复制。
 
-```
-design-system-review/
-  SKILL.md                     # 核心工作流
-  agents/openai.yaml           # Codex UI 元数据
-  references/
-    systems.md                 # 六套规范选型及官方来源
-    tokens.md                  # 设计 tokens 和视觉细节
-    game-mobile.md             # 游戏与移动端
-    acceptance.md              # 实际渲染与交互验收
-  assets/DESIGN.template.md    # 项目可填写的设计规范
-```
+**只检查**
 
-完整官方参考链接在 Skill 内。客户端说明：[Codex](https://developers.openai.com/api/reference/cli)、[Claude Code](https://code.claude.com/docs/en/skills)、[Antigravity](https://antigravity.google/docs/skills/)。
+> 使用 design-system-review 审查结算页。只在对话中列出问题，按影响排序，说明复现步骤和证据。不修改项目，不提交订单。
 
-本 Skill 是对公开设计规范的原创方法整理，非相关厂商官方产品，不含厂商品牌资产或第三方执行脚本。不要求联网或安装额外依赖；在具体项目中才会产生 DESIGN.md、tokens 和截图。验证状态详见 REVIEW.md。
+**只写方案**
+
+> 使用 design-system-review，为当前应用写一份 DESIGN.md，说明字体、颜色、间距及组件状态。只写这份文件，列出还需确认的选择。
+
+**修改并复查**
+
+> 使用 design-system-review 修复手机结算页的按钮遮挡。保留支付逻辑，用模拟数据对比修改前后相同尺寸的页面，分别报告长地址、短地址和键盘操作的测试结果。
+
+## 它会检查什么
+
+- [核心指令](design-system-review/SKILL.md)限定修改范围，优先沿用已有组件。
+- [设计体系选择](design-system-review/references/systems.md)和[样式规则](design-system-review/references/tokens.md)帮助确定颜色、字号和间距的用途。
+- [游戏与移动端](design-system-review/references/game-mobile.md)关注触控、屏幕边缘和玩法信息。
+- [验收清单](design-system-review/references/acceptance.md)区分代码检查、实际渲染和交互测试。
+
+指南本身不含执行脚本。实际预览需要项目能运行，且助手有相应工具。只有截图时无法确认点击和键盘操作。请使用测试数据，分享报告前移除个人信息和内部地址。
+
+## 使用范围与参与方式
+
+三种客户端尚未逐一实测。参见[审查记录](REVIEW.md)、[贡献说明](CONTRIBUTING.md)。
